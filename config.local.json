@@ -1,6 +1,6 @@
 {
   "baseConfig": "cwd:config.json",
-  "datasetBaseUrl": "https://ns.bergnet.org/",
+  "datasetBaseUrl": "https://described.at/",
   "listener": {
     "port": 8282
   }

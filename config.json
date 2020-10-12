@@ -4,7 +4,7 @@
     "root": {
       "module": "trifid-handler-fetch",
       "options": {
-        "resource": "https://ns.bergnet.org/",
+        "resource": "https://described.at/",
         "url": "file:vocabs/index.ttl",
         "contentType": "text/turtle",
         "cache": "true"
@@ -14,7 +14,7 @@
       "path": "/cube/",
       "module": "trifid-handler-fetch",
       "options": {
-        "resource": "https://ns.bergnet.org/cube/",
+        "resource": "https://described.at/cube/",
         "url": "file:vocabs/cube.ttl",
         "contentType": "text/turtle",
         "cache": "true"

@@ -16,10 +16,10 @@ spec:
           livenessProbe:
             initialDelaySeconds: 5
             httpGet:
-              path: /
+              path: /health
               port: http
           readinessProbe:
             initialDelaySeconds: 5
             httpGet:
-              path: /
+              path: /health
               port: http

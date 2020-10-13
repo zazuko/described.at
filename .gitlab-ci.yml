@@ -5,7 +5,9 @@ default:
 
 stages:
   - build
+  - deploy
 
+# build Docker image
 build:
   stage: build
   script:
@@ -19,3 +21,18 @@ build:
         --build-arg="COMMIT=$CI_COMMIT_SHA" \
         --destination="$CI_REGISTRY_IMAGE" \
         --build-arg "VERSION=$CI_COMMIT_REF_SLUG"
+
+# some tests ; CI may fail for this step
+deploy:
+  stage: deploy
+  script:
+    # try to list all namespaces
+    - kubectl get ns
+    # try to list all pods
+    - kubectl get pods --all-namespaces
+    # display the current namespace
+    - kubectl config view --minify --output 'jsonpath={..namespace}'
+  environment:
+    name: production
+    kubernetes:
+      namespace: described-at

@@ -22,17 +22,17 @@ build:
         --destination="$CI_REGISTRY_IMAGE" \
         --build-arg "VERSION=$CI_COMMIT_REF_SLUG"
 
-# some tests ; CI may fail for this step
+# deploy to the Kubernetes cluster
 deploy:
   stage: deploy
   script:
-    # try to list all namespaces
-    - kubectl get ns
-    # try to list all pods
-    - kubectl get pods --all-namespaces
-    # display the current namespace
-    - kubectl config view --minify --output 'jsonpath={..namespace}'
+    - cd k8s/
+    - ensure-pull-secret
+    - kustomize build | tee manifest.yaml
+    - kubectl apply -f manifest.yaml
   environment:
     name: production
     kubernetes:
       namespace: described-at
+  only:
+    - master

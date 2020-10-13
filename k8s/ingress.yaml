@@ -8,11 +8,11 @@ metadata:
     external-dns.alpha.kubernetes.io/hostname: described-at.zazukoians.org
 spec:
   tls:
-    - secretName: described-at-zazukoians-org-cert
+    - secretName: described-at-cert
       hosts:
-        - described-at.zazukoians.org
+        - described.at
   rules:
-    - host: described-at.zazukoians.org
+    - host: described.at
       http:
         paths:
           - path: /

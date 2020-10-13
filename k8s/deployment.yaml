@@ -7,7 +7,7 @@ spec:
     spec:
       containers:
         - name: described-at
-          image: registry.zazuko.com/docker/described.at:branch-master
+          image: registry.zazuko.com/docker/described.at
           imagePullPolicy: Always
           ports:
             - name: http

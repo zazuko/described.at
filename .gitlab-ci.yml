@@ -28,6 +28,7 @@ deploy:
   script:
     - cd k8s/
     - ensure-pull-secret
+    - kustomize edit set image "registry.zazuko.com/docker/described.at:git-${CI_COMMIT_SHORT_SHA}"
     - kustomize build | tee manifest.yaml
     - kubectl apply -f manifest.yaml
   environment:

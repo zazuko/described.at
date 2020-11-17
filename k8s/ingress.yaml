@@ -19,13 +19,17 @@ spec:
         paths:
           - path: /
             backend:
-              serviceName: described-at
-              servicePort: 80
+              service:
+                name: described-at
+                port:
+                  number: 80
 
     - host: described.at
       http:
         paths:
           - path: /
             backend:
-              serviceName: described-at
-              servicePort: 80
+              service:
+                name: described-at
+                port:
+                  number: 80

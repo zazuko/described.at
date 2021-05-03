@@ -1,0 +1,31 @@
+@base <https://described.at/spex/>.
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+
+<>
+  rdfs:label "SPEX".
+
+<shape> a rdf:Property ;
+  rdfs:label "shape" ;
+  rdfs:comment "Connects a Dataset to a set of Shapes." .
+
+<DefaultShapes> a rdfs:Class;
+  rdfs:label "Default Shapes";
+  rdfs:comment "Default set of Shapes of a Dataset.".
+
+<viewport> a rdfs:Property;
+  rdfs:label "viewport";
+  rdfs:comment "Connects a set of Shapes to a Viewport.".
+
+<Viewport> a rdfs:Class;
+  rdfs:label "Viewport";
+  rdfs:comment "View over a set of Shapes, allowing to show/hide only a subset of Shapes.".
+
+<includes> a rdfs:Property;
+  rdfs:label "includes";
+  rdfs:comment "Defines a Shape that should be shown in a Viewport.".
+
+<excludes> a rdfs:Property;
+  rdfs:label "excludes";
+  rdfs:comment "Defines a Shape that should be hidden in a Viewport.".

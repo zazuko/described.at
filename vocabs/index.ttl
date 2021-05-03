@@ -5,3 +5,6 @@
 
 <cube/>
   rdfs:label "RDF Cube Schema".
+
+<spex/>
+  rdfs:label "SPEX".

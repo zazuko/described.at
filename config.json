@@ -19,6 +19,16 @@
         "contentType": "text/turtle",
         "cache": "true"
       }
+    },
+    "spex": {
+      "path": "/spex/",
+      "module": "trifid-handler-fetch",
+      "options": {
+        "resource": "https://described.at/spex/",
+        "url": "file:vocabs/spex.ttl",
+        "contentType": "text/turtle",
+        "cache": "true"
+      }
     }
   },
   "staticViews": {

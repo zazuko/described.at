@@ -10,16 +10,6 @@
         "cache": "true"
       }
     },
-    "cube": {
-      "path": "/cube/",
-      "module": "trifid-handler-fetch",
-      "options": {
-        "resource": "https://described.at/cube/",
-        "url": "file:vocabs/cube.ttl",
-        "contentType": "text/turtle",
-        "cache": "true"
-      }
-    },
     "spex": {
       "path": "/spex/",
       "module": "trifid-handler-fetch",

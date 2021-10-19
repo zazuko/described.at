@@ -4,4 +4,10 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
 
 <spex/>
-  rdfs:label "SPEX".
+  rdfs:label "SPEX" .
+
+<https://code.described.at/>
+  rdfs:label "Code" .
+
+<https://pipeline.described.at/>
+  rdfs:label "Pipeline" .

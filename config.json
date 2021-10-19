@@ -10,6 +10,15 @@
         "cache": "true"
       }
     },
+    "code": {
+      "module": "trifid-handler-fetch",
+      "options": {
+        "resource": "https://code.described.at/",
+        "url": "file:vocabs/code.ttl",
+        "contentType": "text/turtle",
+        "cache": "true"
+      }
+    },
     "spex": {
       "path": "/spex/",
       "module": "trifid-handler-fetch",

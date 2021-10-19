@@ -1,58 +1,59 @@
 @base <https://code.described.at/> .
+
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix schema: <http://schema.org/> .
 
 <https://code.described.at/rdfs:Class> schema:hasPart <EcmaScript>, <EcmaScriptTemplateLiteral>, <SparqlEcmaScriptTemplateLiteral>, <Variable>, <VariableName> ;
-	a schema:CreativeWork ;
-	rdfs:label "Classes" .
+  a schema:CreativeWork ;
+  rdfs:label "Classes" .
 
 <arguments> a rdf:Property ;
-	rdfs:comment "Arguments for a code call" ;
-	rdfs:label "Arguments" .
+  rdfs:comment "Arguments for a code call" ;
+  rdfs:label "Arguments" .
 
 <EcmaScript> a rdfs:Class ;
-	rdfs:comment "Code as defined by the ECMAScript specification" ;
-	rdfs:label "ECMAScript Code" .
+  rdfs:comment "Code as defined by the ECMAScript specification" ;
+  rdfs:label "ECMAScript Code" .
 
 <EcmaScriptTemplateLiteral> a rdfs:Datatype ;
-	rdfs:comment "Template Literal as defined in the ES2015 ECMAScript specification" ;
-	rdfs:label "ECMAScript Template Literal" .
+  rdfs:comment "Template Literal as defined in the ES2015 ECMAScript specification" ;
+  rdfs:label "ECMAScript Template Literal" .
 
 <implementedBy> a rdf:Property ;
-	rdfs:comment "Description of the implementation" ;
-	rdfs:label "Implementation" .
+  rdfs:comment "Description of the implementation" ;
+  rdfs:label "Implementation" .
 
 <link> a rdf:Property ;
-	rdfs:comment "IRI of the executable code" ;
-	rdfs:label "Code" .
+  rdfs:comment "IRI of the executable code" ;
+  rdfs:label "Code" .
 
 <name> a rdf:Property ;
-	rdfs:comment "Name of a variable" ;
-	rdfs:label "Name" .
+  rdfs:comment "Name of a variable" ;
+  rdfs:label "Name" .
 
 <SparqlEcmaScriptTemplateLiteral> a rdfs:Datatype ;
-	rdfs:comment "ES2015 ECMAScript Template Literal enriched SPARQL query" ;
-	rdfs:label "SPARQL ECMAScript Template Literal" .
+  rdfs:comment "ES2015 ECMAScript Template Literal enriched SPARQL query" ;
+  rdfs:label "SPARQL ECMAScript Template Literal" .
 
 <value> a rdf:Property ;
-	rdfs:comment "Value of a variable" ;
-	rdfs:label "Value" .
+  rdfs:comment "Value of a variable" ;
+  rdfs:label "Value" .
 
 <variable> a rdf:Property ;
-	rdfs:comment "Definition of a variable" ;
-	rdfs:label "Variable" .
+  rdfs:comment "Definition of a variable" ;
+  rdfs:label "Variable" .
 
 <Variable> a rdfs:Class ;
-	rdfs:comment "Definition of a variable" ;
-	rdfs:label "Variable" .
+  rdfs:comment "Definition of a variable" ;
+  rdfs:label "Variable" .
 
 <VariableName> a rdfs:Datatype ;
-	rdfs:comment "Name of a variable" ;
-	rdfs:label "Variable Name" .
+  rdfs:comment "Name of a variable" ;
+  rdfs:label "Variable Name" .
 
 <variables> a rdf:Property ;
-	rdfs:comment "A set of variable definitions" ;
-	rdfs:label "Variable definitions" .
+  rdfs:comment "A set of variable definitions" ;
+  rdfs:label "Variable definitions" .
 

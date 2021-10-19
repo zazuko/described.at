@@ -19,6 +19,15 @@
         "cache": "true"
       }
     },
+    "pipeline": {
+      "module": "trifid-handler-fetch",
+      "options": {
+        "resource": "https://pipeline.described.at/",
+        "url": "file:vocabs/pipeline.ttl",
+        "contentType": "text/turtle",
+        "cache": "true"
+      }
+    },
     "spex": {
       "path": "/spex/",
       "module": "trifid-handler-fetch",

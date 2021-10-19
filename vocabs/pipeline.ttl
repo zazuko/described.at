@@ -1,0 +1,42 @@
+@base <https://pipeline.described.at/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <http://schema.org/> .
+
+<https://pipeline.described.at/rdfs:Class> schema:hasPart <Pipeline>, <Readable>, <ReadableObjectMode>, <Step>, <Writable>, <WritableObjectMode> ;
+	a schema:CreativeWork ;
+	rdfs:label "Classes" .
+
+<Pipeline> a rdfs:Class ;
+	rdfs:comment "Definition of a Pipeline" ;
+	rdfs:label "Pipeline" .
+
+<Readable> a rdfs:Class ;
+	rdfs:comment "Readable Stream" ;
+	rdfs:label "Readable" .
+
+<ReadableObjectMode> a rdfs:Class ;
+	rdfs:comment "Readable Stream in Object Mode" ;
+	rdfs:label "Readable in Object Mode" .
+
+<Step> a rdfs:Class ;
+	rdfs:comment "Definition of a Pipeline Step" ;
+	rdfs:label "Step" .
+
+<stepList> a rdf:Property ;
+	rdfs:comment "Ordered List of Pipeline Steps" ;
+	rdfs:label "List of Steps" .
+
+<steps> a rdf:Property ;
+	rdfs:comment "Definition of Steps for a Pipeline" ;
+	rdfs:label "Steps" .
+
+<Writable> a rdfs:Class ;
+	rdfs:comment "Writable Stream" ;
+	rdfs:label "Writable" .
+
+<WritableObjectMode> a rdfs:Class ;
+	rdfs:comment "Writable Stream in Object Mode" ;
+	rdfs:label "Writable in Object Mode" .
+

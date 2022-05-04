@@ -15,14 +15,13 @@
   "keywords": [
     "interval"
   ],
-  "author": "Thomas Bergwinkl <bergi@axolotlfarm.org> (https://www.bergnet.org/people/bergi/card#me)",
   "license": "MIT",
   "bugs": {
     "url": "https://gitlab.zazuko.com/docker/described.at/-/issues"
   },
   "homepage": "https://gitlab.zazuko.com/docker/described.at",
   "dependencies": {
-    "trifid": "^2.3.5"
+    "trifid": "^2.3.10"
   },
   "devDependencies": {}
 }

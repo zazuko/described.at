@@ -1,4 +1,4 @@
-FROM node:12-slim
+FROM docker.io/library/node:12-slim
 
 EXPOSE 8080
 

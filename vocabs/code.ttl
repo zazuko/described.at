@@ -17,6 +17,10 @@
   rdfs:comment "Code as defined by the ECMAScript specification" ;
   rdfs:label "ECMAScript Code" .
 
+<EcmaScriptModule> a rdfs:Class ;
+  rdfs:comment "ECMAScript code expressed as an ES Module" ;
+  rdfs:label "ECMAScript Module Code" .
+
 <EcmaScriptTemplateLiteral> a rdfs:Datatype ;
   rdfs:comment "Template Literal as defined in the ES2015 ECMAScript specification" ;
   rdfs:label "ECMAScript Template Literal" .

@@ -11,3 +11,9 @@
 
 <https://pipeline.described.at/>
   rdfs:label "Pipeline" .
+
+<https://k8s.described.at/>
+  rdfs:label "Kubernetes (k8s)" .
+
+<https://oci.described.at/>
+  rdfs:label "Open Container Initiative (OCI)" .

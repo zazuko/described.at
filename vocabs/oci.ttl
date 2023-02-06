@@ -5,3 +5,23 @@
 
 <>
   rdfs:label "Open Container Initiative (OCI)".
+
+<Image> a rdfs:Class ;
+  rdfs:comment "An image is composed of the registry, the repository and a tag" ;
+  rdfs:label "OCI Image" .
+
+<Repository> a rdfs:Class ;
+  rdfs:comment "A path where OCI images are stored" ;
+  rdfs:label "OCI Repository" .
+
+<Registry> a rdfs:Class ;
+  rdfs:comment "A service that handles the required APIs defined in the Open Container Initiative Distribution Specification" ;
+  rdfs:label "OCI Registry" .
+
+<repository> a rdf:Property ;
+  rdfs:comment "OCI Repository where the OCI Image is stored" ;
+  rdfs:label "OCI Repository where the OCI Image is stored" .
+
+<registry> a rdf:Property ;
+  rdfs:comment "OCI Registry where the OCI Repository is located" ;
+  rdfs:label "OCI Registry where the OCI Repository is located" .

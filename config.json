@@ -28,6 +28,24 @@
         "cache": "true"
       }
     },
+    "k8s": {
+      "module": "trifid-handler-fetch",
+      "options": {
+        "resource": "https://k8s.described.at/",
+        "url": "file:vocabs/k8s.ttl",
+        "contentType": "text/turtle",
+        "cache": "true"
+      }
+    },
+    "oci": {
+      "module": "trifid-handler-fetch",
+      "options": {
+        "resource": "https://oci.described.at/",
+        "url": "file:vocabs/oci.ttl",
+        "contentType": "text/turtle",
+        "cache": "true"
+      }
+    },
     "spex": {
       "path": "/spex/",
       "module": "trifid-handler-fetch",

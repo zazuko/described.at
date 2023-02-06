@@ -3,5 +3,68 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
+
 <>
   rdfs:label "Kubernetes (k8s)".
+
+
+# Classes
+
+<Annotation> a rdfs:Class ;
+  rdfs:comment "Annotations is an unstructured key value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects." ;
+  rdfs:label "Kubernetes Annotation" .
+
+<Cluster> a rdfs:Class ;
+  rdfs:comment "Kubernetes cluster" ;
+  rdfs:label "Kubernetes cluster" .
+
+<Deployment> a rdfs:Class ;
+  rdfs:comment "Deployment enables declarative updates for Pods and ReplicaSets." ;
+  rdfs:label "Kubernetes Deployment" .
+
+<Host> a rdfs:Class ;
+  rdfs:comment "Host is the fully qualified domain name of a network host, as defined by RFC 3986, but without support for IP and ports, and can contain a wildcard ('*') at the start." ;
+  rdfs:label "Kubernetes Host" .
+
+<Ingress> a rdfs:Class ;
+  rdfs:comment "Ingress is a collection of rules that allow inbound connections to reach the endpoints defined by a backend. An Ingress can be configured to give services externally-reachable urls, load balance traffic, terminate SSL, offer name based virtual hosting etc." ;
+  rdfs:label "Kubernetes Ingress" .
+
+<Label> a rdfs:Class ;
+  rdfs:comment "Map of string keys and values that can be used to organize and categorize (scope and select) objects. May match selectors of replication controllers and services." ;
+  rdfs:label "Kubernetes Label" .
+
+<Namespace> a rdfs:Class ;
+  rdfs:comment "Namespace provides a scope for Names. Use of multiple namespaces is optional." ;
+  rdfs:label "Kubernetes namespace" .
+
+<StatefulSet> a rdfs:Class ;
+  rdfs:comment "StatefulSet represents a set of pods with consistent identities." ;
+  rdfs:label "Kubernetes StatefulSet" .
+
+
+# Properties
+
+<annotations> a rdf:Property ;
+  rdfs:comment "List of Kubernetes Annotations attached to a Kubernetes resource" ;
+  rdfs:label "List of Kubernetes Annotations" .
+
+<cluster> a rdf:Property ;
+  rdfs:comment "Kubernetes Cluster where a particular resource is located" ;
+  rdfs:label "Kubernetes Cluster where a particular resource is located" .
+
+<hosts> a rdf:Property ;
+  rdfs:comment "List of all Kubernetes Hosts for a Kubernetes Ingress" ;
+  rdfs:label "List of all Kubernetes Hosts" .
+
+<images> a rdf:Property ;
+  rdfs:comment "List of OCI Images attached to a Kubernetes resource" ;
+  rdfs:label "List of OCI Images" .
+
+<labels> a rdf:Property ;
+  rdfs:comment "List of Kubernetes Labels attached to a Kubernetes resource" ;
+  rdfs:label "List of Kubernetes Labels" .
+
+<namespace> a rdf:Property ;
+  rdfs:comment "Kubernetes Namespace where a particular resource is located" ;
+  rdfs:label "Kubernetes Namespace where a particular resource is located" .

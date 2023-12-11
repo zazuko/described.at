@@ -5,7 +5,14 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix schema: <http://schema.org/> .
 
-<https://pipeline.described.at/rdfs:Class> schema:hasPart <Pipeline>, <Readable>, <ReadableObjectMode>, <Step>, <Writable>, <WritableObjectMode> ;
+<https://pipeline.described.at/rdfs:Class> schema:hasPart
+    <Pipeline>,
+    <Readable>,
+    <ReadableObjectMode>,
+    <Step>,
+    <Writable>,
+    <WritableObjectMode>,
+    <Variable> ;
   a schema:CreativeWork ;
   rdfs:label "Classes" .
 
@@ -41,3 +48,34 @@
   rdfs:comment "Writable Stream in Object Mode" ;
   rdfs:label "Writable in Object Mode" .
 
+<Variable> a rdfs:Class ;
+  rdfs:label "Pipeline Variable" .
+
+<variable> a rdf:Property ;
+  rdfs:label "pipeline Variable" ;
+  rdfs:range <Variable> .
+
+<variables> a rdf:Property ;
+  rdfs:label "Pipeline Variable container" ;
+  rdfs:comment "It should be a subject of p:variable properties" .
+
+<required> a rdf:Property ;
+  rdfs:label "Indicates that a variable is required" ;
+  rdfs:range xsd:boolean .
+
+<sensitive> a rdf:Property ;
+  rdfs:label "Indicates that a variable should be masked in pipeline logs" ;
+  rdfs:range xsd:boolean .
+
+<name> a rdf:Property ;
+  rdfs:label "Name of a Pipeline Variable" ;
+  rdfs:range xsd:string .
+
+<value> a rdf:Property ;
+  rdfs:label "Default value of a Pipeline Variable" .
+
+<VariableName> a rdfs:Datatype ;
+  rdfs:label "Variable name referenced in step arguments" .
+
+<FileContents> a rdfs:Datatype ;
+  rdfs:label "Type of a literal which represents a path to be loaded into a step" .

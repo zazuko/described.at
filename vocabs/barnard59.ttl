@@ -1,0 +1,18 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+base <https://barnard59.zazuko.com/vocab#>
+
+<CliCommand>
+  a rdfs:Class ;
+  rdfs:label "Dynamic command for barnard59's CLI" ;
+.
+
+<command>
+  rdfs:domain <CliCommand> ;
+  rdfs:label "Command name" ;
+.
+
+<source>
+  rdfs:domain <CliCommand> ;
+  rdfs:label "Path to the source file" ;
+  rdfs:comment "It must be a literal with a path relative to installation directory (node_modules)" ;
+.

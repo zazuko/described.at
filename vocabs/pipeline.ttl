@@ -12,7 +12,8 @@
     <Step>,
     <Writable>,
     <WritableObjectMode>,
-    <Variable> ;
+    <Variable>,
+    <Operation> ;
   a schema:CreativeWork ;
   rdfs:label "Classes" .
 
@@ -31,6 +32,10 @@
 <Step> a rdfs:Class ;
   rdfs:comment "Definition of a Pipeline Step" ;
   rdfs:label "Step" .
+
+<Operation> a rdfs:Class ;
+  rdfs:comment "An operation is the definition of a reusable step" ;
+  rdfs:label "Operation" .
 
 <stepList> a rdf:Property ;
   rdfs:comment "Ordered List of Pipeline Steps" ;

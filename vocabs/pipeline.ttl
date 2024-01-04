@@ -41,9 +41,6 @@
   rdfs:comment "Ordered List of Pipeline Steps" ;
   rdfs:label "List of Steps" .
 
-<pipeline> a rdf:Property ;
-  rdfs:label "Pipeline" .
-
 <steps> a rdf:Property ;
   rdfs:comment "Definition of Steps for a Pipeline" ;
   rdfs:label "Steps" .

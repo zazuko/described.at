@@ -17,3 +17,12 @@
 
 <https://oci.described.at/>
   rdfs:label "Open Container Initiative (OCI)" .
+
+<https://mail.described.at/>
+  rdfs:label "Mail" .
+
+<https://project.described.at/>
+  rdfs:label "Project" .
+
+<https://crm.described.at/>
+  rdfs:label "CRM" .

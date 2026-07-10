@@ -1,0 +1,178 @@
+@base <https://mail.described.at/> .
+
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <http://schema.org/> .
+
+<>
+  rdfs:label "Mail"@en ;
+  rdfs:comment "Email messages, accounts, threads and mailing lists for the Qlevia KG (produced by mbox-rdf). Aligned to schema.org so a reasoner can entail schema:Message / schema:CreativeWork facts."@en .
+
+# ── Classes ────────────────────────────────────────────────────────────────────
+
+<Message> a rdfs:Class ;
+  rdfs:label "Email message"@en ;
+  rdfs:comment "An email message."@en ;
+  rdfs:subClassOf schema:Message .          # ⊂ schema:CreativeWork
+
+<Account> a rdfs:Class ;
+  rdfs:label "Email account"@en ;
+  rdfs:comment "An email account identity, identified by a mailto: URI."@en .
+
+<Mailbox> a rdfs:Class ;
+  rdfs:label "Mailbox"@en ;
+  rdfs:comment "A mailbox or folder containing messages."@en .
+
+<Thread> a rdfs:Class ;
+  rdfs:label "Thread"@en ;
+  rdfs:comment "A conversation thread grouping related messages."@en .
+
+<MailingList> a rdfs:Class ;
+  rdfs:label "Mailing list"@en ;
+  rdfs:comment "A mailing list or discussion group."@en .
+
+# Attachments reuse schema:MediaObject via schema:associatedMedia, with
+# schema:name, schema:encodingFormat, schema:sha256, schema:contentSize
+# (and schema:text / schema:contentUrl when --include-attachments is set).
+# Dates use schema:dateCreated and schema:dateReceived; display names schema:name.
+
+# ── Properties ─────────────────────────────────────────────────────────────────
+
+<messageId> a rdf:Property ;
+  rdfs:label "message id"@en ;
+  rdfs:comment "RFC 822 Message-ID."@en ;
+  rdfs:domain <Message> ;
+  rdfs:range xsd:string ;
+  rdfs:subPropertyOf schema:identifier .
+
+<mid> a rdf:Property ;
+  rdfs:label "mid"@en ;
+  rdfs:comment "Thunderbird-compatible mid: link."@en ;
+  rdfs:domain <Message> ;
+  rdfs:range xsd:anyURI .
+
+<subject> a rdf:Property ;
+  rdfs:label "subject"@en ;
+  rdfs:comment "Message subject."@en ;
+  rdfs:domain <Message> ;
+  rdfs:range xsd:string .
+
+<normalizedSubject> a rdf:Property ;
+  rdfs:label "normalized subject"@en ;
+  rdfs:comment "Message subject with prefixes like Re:/Fwd: removed."@en ;
+  rdfs:domain <Message> ;
+  rdfs:range xsd:string .
+
+<userAgent> a rdf:Property ;
+  rdfs:label "user agent"@en ;
+  rdfs:comment "Mail client software used to send the message."@en ;
+  rdfs:domain <Message> ;
+  rdfs:range xsd:string .
+
+<linksTo> a rdf:Property ;
+  rdfs:label "links to"@en ;
+  rdfs:comment "URL mentioned in the message body."@en ;
+  rdfs:domain <Message> ;
+  rdfs:range xsd:anyURI .
+
+<from> a rdf:Property ;
+  rdfs:label "from"@en ;
+  rdfs:comment "Sender."@en ;
+  rdfs:domain <Message> ;
+  rdfs:range <Account> ;
+  rdfs:subPropertyOf schema:sender .
+
+<to> a rdf:Property ;
+  rdfs:label "to"@en ;
+  rdfs:comment "Primary recipient."@en ;
+  rdfs:domain <Message> ;
+  rdfs:range <Account> ;
+  rdfs:subPropertyOf schema:toRecipient .
+
+<cc> a rdf:Property ;
+  rdfs:label "cc"@en ;
+  rdfs:comment "Carbon copy recipient."@en ;
+  rdfs:domain <Message> ;
+  rdfs:range <Account> ;
+  rdfs:subPropertyOf schema:ccRecipient .
+
+<bcc> a rdf:Property ;
+  rdfs:label "bcc"@en ;
+  rdfs:comment "Blind carbon copy recipient."@en ;
+  rdfs:domain <Message> ;
+  rdfs:range <Account> ;
+  rdfs:subPropertyOf schema:bccRecipient .
+
+<replyTo> a rdf:Property ;
+  rdfs:label "reply to"@en ;
+  rdfs:comment "Reply-To address."@en ;
+  rdfs:domain <Message> ;
+  rdfs:range <Account> .
+
+<bodyText> a rdf:Property ;
+  rdfs:label "body text"@en ;
+  rdfs:comment "Textual body content."@en ;
+  rdfs:domain <Message> ;
+  rdfs:range xsd:string ;
+  rdfs:subPropertyOf schema:text .
+
+<folder> a rdf:Property ;
+  rdfs:label "folder"@en ;
+  rdfs:comment "Folder containing the message."@en ;
+  rdfs:domain <Message> ;
+  rdfs:range <Mailbox> .
+
+<sourcePath> a rdf:Property ;
+  rdfs:label "source path"@en ;
+  rdfs:comment "Local path to the source mbox file."@en ;
+  rdfs:domain <Message> ;
+  rdfs:range xsd:string .
+
+<inReplyTo> a rdf:Property ;
+  rdfs:label "in reply to"@en ;
+  rdfs:comment "Parent message this is a reply to."@en ;
+  rdfs:domain <Message> ;
+  rdfs:range <Message> .
+
+<references> a rdf:Property ;
+  rdfs:label "references"@en ;
+  rdfs:comment "Ancestor messages in the same thread."@en ;
+  rdfs:domain <Message> ;
+  rdfs:range <Message> .
+
+<thread> a rdf:Property ;
+  rdfs:label "thread"@en ;
+  rdfs:comment "Conversation thread this message belongs to."@en ;
+  rdfs:domain <Message> ;
+  rdfs:range <Thread> .
+
+<belongsToList> a rdf:Property ;
+  rdfs:label "belongs to list"@en ;
+  rdfs:comment "The mailing list this message belongs to."@en ;
+  rdfs:domain <Message> ;
+  rdfs:range <MailingList> .
+
+<attachmentCount> a rdf:Property ;
+  rdfs:label "attachment count"@en ;
+  rdfs:comment "Number of attachments."@en ;
+  rdfs:domain <Message> ;
+  rdfs:range xsd:integer .
+
+<size> a rdf:Property ;
+  rdfs:label "size"@en ;
+  rdfs:comment "Raw message size in bytes."@en ;
+  rdfs:domain <Message> ;
+  rdfs:range xsd:integer .
+
+<listId> a rdf:Property ;
+  rdfs:label "list id"@en ;
+  rdfs:comment "Mailing list identifier."@en ;
+  rdfs:domain <MailingList> ;
+  rdfs:range xsd:string .
+
+<listArchive> a rdf:Property ;
+  rdfs:label "list archive"@en ;
+  rdfs:comment "URL of the mailing list archive."@en ;
+  rdfs:domain <MailingList> ;
+  rdfs:range xsd:anyURI .

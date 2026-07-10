@@ -1,0 +1,80 @@
+@base <https://crm.described.at/> .
+
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix proj:   <https://project.described.at/> .
+
+<>
+  rdfs:label   "CRM"@en ;
+  rdfs:comment "Lightweight CRM over the Qlevia KG: opportunities, pipeline stages, and append-only interactions with prospects, customers and investors. Aligned to schema.org so email/meeting history can be merged in. Instance data lives in the KG (graph urn:crm:zazuko), not here."@en .
+
+# ── Classes ───────────────────────────────────────────────────────────────────
+
+<Opportunity> a rdfs:Class ;
+  rdfs:label   "Opportunity"@en ;
+  rdfs:comment "A tracked commercial or fundraising opportunity with a prospect, customer, or investor. An opportunity has a stage and is associated with one or more organisations and persons."@en .
+
+<Interaction> a rdfs:Class ;
+  rdfs:label   "Interaction"@en ;
+  rdfs:comment "A single dated touchpoint on an opportunity — a meeting, call, email, note, or stage change. Interactions are append-only: history accrues rather than being overwritten, and the current state of an opportunity is derived from its most recent interactions. Reuses schema:about (the opportunity or organisation), schema:agent (the relationship manager / our side), schema:participant (the counterpart), schema:startDate or schema:dateCreated (when), and schema:description (the note). Communication-type interactions (email, meeting) may additionally be typed schema:CommunicateAction per instance."@en ;
+  rdfs:subClassOf schema:Action .   # broad but always true; a note/stage-change is not a communication
+
+<OrgType> a rdfs:Class ;
+  rdfs:label   "Organisation Type"@en ;
+  rdfs:comment "A classification term for an organisation's relationship to the business (e.g. Customer, Investor, Partner). Instances are schema:DefinedTerm."@en ;
+  rdfs:subClassOf schema:DefinedTerm .
+
+<Stage> a rdfs:Class ;
+  rdfs:label   "Stage"@en ;
+  rdfs:comment "A pipeline or fundraising stage term used to track the current state of an opportunity or outreach action. Instances are schema:DefinedTerm."@en ;
+  rdfs:subClassOf schema:DefinedTerm .
+
+<Channel> a rdfs:Class ;
+  rdfs:label   "Channel"@en ;
+  rdfs:comment "The medium of an interaction (e.g. meeting, call, email, note). Instances are schema:DefinedTerm."@en ;
+  rdfs:subClassOf schema:DefinedTerm .
+
+# ── Properties ────────────────────────────────────────────────────────────────
+
+<stage> a rdf:Property ;
+  rdfs:label   "stage"@en ;
+  rdfs:comment "The current pipeline or fundraising stage of an opportunity. Denormalised convenience pointer; the authoritative history is the sequence of crm:Interaction / crm:movesToStage. Value is a crm:Stage term."@en ;
+  rdfs:range   <Stage> .
+
+<movesToStage> a rdf:Property ;
+  rdfs:label   "moves to stage"@en ;
+  rdfs:comment "Records that this interaction transitioned its opportunity into the given stage. Ordering these by date reconstructs the full stage history without overwriting anything."@en ;
+  rdfs:domain  <Interaction> ;
+  rdfs:range   <Stage> .
+
+<channel> a rdf:Property ;
+  rdfs:label   "channel"@en ;
+  rdfs:comment "The medium of an interaction. Value is a crm:Channel term."@en ;
+  rdfs:domain  <Interaction> ;
+  rdfs:range   <Channel> .
+
+<relationshipManager> a rdf:Property ;
+  rdfs:label   "relationship manager"@en ;
+  rdfs:comment "The person on our side who owns the relationship for an opportunity. Deliberately NOT a subproperty of schema:agent: schema:agent is the performer of a single Action, whereas the RM is a standing owner."@en ;
+  rdfs:domain  <Opportunity> ;
+  rdfs:range   schema:Person .
+
+<organizationType> a rdf:Property ;
+  rdfs:label   "organisation type"@en ;
+  rdfs:comment "Classifies an organisation's role in relation to the business. Multiple values are allowed. Value is a crm:OrgType term."@en ;
+  rdfs:domain  schema:Organization ;
+  rdfs:range   <OrgType> ;
+  rdfs:subPropertyOf schema:additionalType .
+
+<introducedBy> a rdf:Property ;
+  rdfs:label   "introduced by"@en ;
+  rdfs:comment "The person who made an introduction that led to this relationship or opportunity."@en ;
+  rdfs:domain  <Opportunity> ;
+  rdfs:range   schema:Person .
+
+<fromOpportunity> a rdf:Property ;
+  rdfs:label   "from opportunity"@en ;
+  rdfs:comment "Links a proj:Initiative (a delivered project) back to the crm:Opportunity that preceded it, recording the won deal that initiated the work."@en ;
+  rdfs:domain  proj:Initiative ;
+  rdfs:range   <Opportunity> .

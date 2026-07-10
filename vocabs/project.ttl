@@ -1,0 +1,33 @@
+@base <https://project.described.at/> .
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<>
+  rdfs:label "Project"@en ;
+  rdfs:comment "Business-level initiatives and their system-specific manifestations (GitHub, Bexio, Clockify, …). Aligned to PROV."@en .
+
+<Initiative> a rdfs:Class ;
+  rdfs:label "Initiative"@en ;
+  rdfs:comment "A business-level undertaking or objective that exists independently of any specific software system. This is the real-world concept that people typically refer to when they talk about a project."@en ;
+  rdfs:subClassOf prov:Entity .
+
+<Manifestation> a rdfs:Class ;
+  rdfs:label "Manifestation"@en ;
+  rdfs:comment "A system-specific representation of an initiative, such as a GitHub repository, a Jira project, a Bexio project, or a Clockify project."@en ;
+  rdfs:subClassOf prov:Entity .
+
+<manifestationOf> a rdf:Property ;
+  rdfs:label "manifestation of"@en ;
+  rdfs:comment "Links a system-specific representation (manifestation) to the initiative it represents."@en ;
+  rdfs:domain <Manifestation> ;
+  rdfs:range <Initiative> ;
+  rdfs:subPropertyOf prov:wasDerivedFrom .
+
+<hasManifestation> a rdf:Property ;
+  rdfs:label "has manifestation"@en ;
+  rdfs:comment "Inverse relation linking an initiative to its system-specific representations."@en ;
+  rdfs:domain <Initiative> ;
+  rdfs:range <Manifestation> ;
+  rdfs:subPropertyOf prov:hadMember .

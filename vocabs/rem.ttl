@@ -1,4 +1,4 @@
-@base <https://crm.described.at/> .
+@base <https://rem.described.at/> .
 
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
@@ -7,7 +7,7 @@
 @prefix proj:   <https://project.described.at/> .
 
 <>
-  rdfs:label   "CRM"@en ;
+  rdfs:label   "REM (relationship management)"@en ;
   rdfs:comment """Lightweight CRM over the Qlevia KG. Deliberately thin: it adds only what schema.org lacks and reuses everything else.
 
 EVENTS are modelled with schema.org Action subtypes, not a custom class — e.g. schema:SendAction (an email/teaser sent), schema:ReceiveAction, schema:MeetAction (a meeting), schema:CommunicateAction (a call). Each event reuses schema:agent (our side), schema:participant / schema:recipient (the counterpart), schema:startTime, schema:object (the underlying artefact, e.g. the mail:Message IRI) and schema:result (the opportunity or offer it advances); crm:stage optionally records the stage reached at that event. Most events are DERIVED for free from the systems-of-record graphs (email, calendar) — the CRM graph only adds the human-curated ones (notes, calls, decisions).

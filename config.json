@@ -64,11 +64,11 @@
         "cache": "true"
       }
     },
-    "crm": {
+    "rem": {
       "module": "trifid-handler-fetch",
       "options": {
-        "resource": "https://crm.described.at/",
-        "url": "file:vocabs/crm.ttl",
+        "resource": "https://rem.described.at/",
+        "url": "file:vocabs/rem.ttl",
         "contentType": "text/turtle",
         "cache": "true"
       }

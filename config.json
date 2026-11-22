@@ -82,6 +82,15 @@
         "cache": "true"
       }
     },
+    "uv": {
+      "module": "trifid-handler-fetch",
+      "options": {
+        "resource": "https://uv.described.at/",
+        "url": "file:vocabs/uv.ttl",
+        "contentType": "text/turtle",
+        "cache": "true"
+      }
+    },
     "spex": {
       "path": "/spex/",
       "module": "trifid-handler-fetch",

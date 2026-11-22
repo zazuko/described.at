@@ -1,0 +1,79 @@
+@base <https://uv.described.at/> .
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<>
+  a owl:Ontology ;
+  rdfs:label   "uv: views"@en ;
+  rdfs:comment """How views are wired up: which views are shown for instances of a class, how they are laid out, and which query produces the input of each component. Read by Zazuko Blueprint; the pattern is described in uduvudu.
+
+A view (UiView) is shown for a class (forClass) and has view containers; a container has view components; a component points to a definition (hasComponentDefinition) that carries a SPARQL CONSTRUCT query (query). The query turns the data around the subject into the input of a renderer. In the query, the comment lines "# bind_?subject" and "# bind_?componentIri" are replaced by BIND clauses for the subject and the component before it runs; the query links ?componentIri to its result with hasComponentData.
+
+What a renderer reads is not part of this vocabulary. Every renderer has its own small vocabulary, kept with the renderer, e.g. https://uv.described.at/context-diagram/ or https://uv.described.at/sql-table/. Those are informal and change with their renderer.
+
+Status: experimental."""@en .
+
+# ── Views ─────────────────────────────────────────────────────────────────────
+
+<UiView> a rdfs:Class ;
+  rdfs:label   "View"@en ;
+  rdfs:comment "A page section shown for instances of a class (forClass), made of view containers."@en .
+
+<forClass> a rdf:Property ;
+  rdfs:label   "for class"@en ;
+  rdfs:comment "The class a view is shown for."@en ;
+  rdfs:domain  <UiView> ;
+  rdfs:range   rdfs:Class .
+
+<ViewContainer> a rdfs:Class ;
+  rdfs:label   "View Container"@en ;
+  rdfs:comment "A section of a view holding view components, placed by order."@en .
+
+<hasViewContainer> a rdf:Property ;
+  rdfs:label   "has view container"@en ;
+  rdfs:domain  <UiView> ;
+  rdfs:range   <ViewContainer> .
+
+<order> a rdf:Property ;
+  rdfs:label   "order"@en ;
+  rdfs:comment "The position of a view container among its siblings; lower comes first."@en ;
+  rdfs:range   xsd:integer .
+
+# ── Components ────────────────────────────────────────────────────────────────
+
+<UiComponent> a rdfs:Class ;
+  rdfs:label   "View Component"@en ;
+  rdfs:comment "A component placed in a view container; what it shows is given by its definition."@en .
+
+<hasViewComponent> a rdf:Property ;
+  rdfs:label   "has view component"@en ;
+  rdfs:domain  <ViewContainer> ;
+  rdfs:range   <UiComponent> .
+
+<ViewComponentDefinition> a rdfs:Class ;
+  rdfs:label   "View Component Definition"@en ;
+  rdfs:comment "What a component shows: a query (query) that produces the input of a renderer, with a label and a description. Blueprint picks the renderer by the definition."@en .
+
+<hasComponentDefinition> a rdf:Property ;
+  rdfs:label   "has component definition"@en ;
+  rdfs:domain  <UiComponent> ;
+  rdfs:range   <ViewComponentDefinition> .
+
+<query> a rdf:Property ;
+  rdfs:label   "query"@en ;
+  rdfs:comment "A SPARQL CONSTRUCT query that produces the input of a component for a subject. It may contain the lines \"# bind_?subject\" and \"# bind_?componentIri\", which are replaced by BIND clauses; it should link ?componentIri to its result with hasComponentData."@en ;
+  rdfs:domain  <ViewComponentDefinition> ;
+  rdfs:range   xsd:string .
+
+<hasComponentData> a rdf:Property ;
+  rdfs:label   "has component data"@en ;
+  rdfs:comment "Links a component to the input its query produced, written in the vocabulary of its renderer."@en .
+
+# ── Built-in definitions ──────────────────────────────────────────────────────
+
+<TreeViewComponent> a <ViewComponentDefinition> ;
+  rdfs:label   "Tree"@en ;
+  rdfs:comment "Shows a hierarchy (lens:Hierarchy) as a tree. Blueprint creates these views from the hierarchies itself."@en .

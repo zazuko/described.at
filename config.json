@@ -73,6 +73,15 @@
         "cache": "true"
       }
     },
+    "lens": {
+      "module": "trifid-handler-fetch",
+      "options": {
+        "resource": "https://lens.described.at/",
+        "url": "file:vocabs/lens.ttl",
+        "contentType": "text/turtle",
+        "cache": "true"
+      }
+    },
     "spex": {
       "path": "/spex/",
       "module": "trifid-handler-fetch",

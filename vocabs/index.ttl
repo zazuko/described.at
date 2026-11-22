@@ -26,3 +26,6 @@
 
 <https://rem.described.at/>
   rdfs:label "REM" .
+
+<https://lens.described.at/>
+  rdfs:label "Lens" .

@@ -1,0 +1,133 @@
+@base <https://lens.described.at/> .
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<>
+  a owl:Ontology ;
+  rdfs:label   "Lens"@en ;
+  rdfs:comment """How a knowledge graph is presented to domain users: which classes are shown and how (icon, color, label, search priority), how classes link to each other, and which hierarchies and aggregates sit on top of the data. Views are in https://uv.described.at/. Read by Zazuko Blueprint; named after the Fresnel display vocabulary's lenses.
+
+Configuration is RDF that lives next to the data, typically in its own named graph. It reuses SHACL where it fits: a class lens targets its class with sh:targetNode, a link is a sh:PropertyShape with sh:targetClass, sh:path, sh:class and sh:name.
+
+Status: experimental. Terms may change until Blueprint 1.0. Terms under https://lens.described.at/internal/ are used by Blueprint for its own intermediate graphs; they are not part of this vocabulary and never appear in configuration."""@en .
+
+# ── Class lenses ──────────────────────────────────────────────────────────────
+
+<ClassLens> a rdfs:Class ;
+  rdfs:label   "Class Lens"@en ;
+  rdfs:comment "How instances of a class are presented. Names the class with sh:targetNode and carries a label (rdfs:label), a description (rdfs:comment), an icon, a color and a search priority. Only classes with a lens are shown in search and in the configurator."@en .
+
+<icon> a rdf:Property ;
+  rdfs:label   "icon"@en ;
+  rdfs:comment "The icon of a class lens, as Font Awesome classes, e.g. \"fas fa-server\"."@en ;
+  rdfs:domain  <ClassLens> ;
+  rdfs:range   xsd:string .
+
+<colorIndex> a rdf:Property ;
+  rdfs:label   "color index"@en ;
+  rdfs:comment "The color of a class lens, as an index into Blueprint's color palette."@en ;
+  rdfs:domain  <ClassLens> ;
+  rdfs:range   xsd:integer .
+
+<searchPriority> a rdf:Property ;
+  rdfs:label   "search priority"@en ;
+  rdfs:comment "Weight of a class in search results: hits of classes with a higher priority rank higher."@en ;
+  rdfs:domain  <ClassLens> ;
+  rdfs:range   xsd:decimal .
+
+<labelPath> a rdf:Property ;
+  rdfs:label   "label path"@en ;
+  rdfs:comment """The predicates that name instances of the class, as an RDF list in order of precedence, e.g. ( schema:name rdfs:label ). The first predicate an instance has gives its label; search looks in all of them and weighs hits by position. Without it, the default list applies: ( skos:prefLabel rdfs:label schema:name dcterms:title sh:name ). An instance without any label is shown with the local name of its IRI."""@en ;
+  rdfs:domain  <ClassLens> ;
+  rdfs:range   rdf:List .
+
+# ── Details ───────────────────────────────────────────────────────────────────
+
+<ClassDetailShape> a rdfs:Class ;
+  rdfs:label   "Class Detail Shape"@en ;
+  rdfs:comment "How a property of a class is shown on the detail page of an instance: sh:targetClass, sh:path, sh:order, rdfs:label, and how its values are rendered (showAs)."@en ;
+  rdfs:subClassOf sh:PropertyShape .
+
+<detail> a rdf:Property ;
+  rdfs:label   "detail"@en ;
+  rdfs:comment "Links a node to a detail shape that applies to it."@en ;
+  rdfs:range   <ClassDetailShape> .
+
+<showAs> a rdf:Property ;
+  rdfs:label   "show as"@en ;
+  rdfs:comment "How the values of a detail are rendered: lens:Plain or lens:Hidden."@en ;
+  rdfs:domain  <ClassDetailShape> .
+
+<linkLabel> a rdf:Property ;
+  rdfs:label   "link label"@en ;
+  rdfs:comment "The label of a link-valued detail."@en ;
+  rdfs:domain  <ClassDetailShape> ;
+  rdfs:range   xsd:string .
+
+<Plain>   rdfs:label "plain"@en ;   rdfs:comment "Render the value as plain text."@en .
+<Hidden>  rdfs:label "hidden"@en ;  rdfs:comment "Do not show the value."@en .
+<Unknown> rdfs:label "unknown"@en ; rdfs:comment "No renderer was configured; Blueprint picks a default."@en .
+
+# ── Links ─────────────────────────────────────────────────────────────────────
+
+<Link> a rdfs:Class ;
+  rdfs:label   "Link"@en ;
+  rdfs:comment "A named connection between instances of two classes, shown in the graph and on detail pages. Written as a sh:PropertyShape: sh:targetClass (source class), sh:path (any SHACL path, e.g. [ sh:inversePath p ]), sh:class (target class) and sh:name (the label from source to target)."@en ;
+  rdfs:subClassOf sh:PropertyShape .
+
+<inverseLabel> a rdf:Property ;
+  rdfs:label   "inverse label"@en ;
+  rdfs:comment "The label of a link read from target to source, e.g. \"is used by\" for \"uses\"."@en ;
+  rdfs:range   xsd:string .
+
+# ── Hierarchies and aggregates ────────────────────────────────────────────────
+
+<Aggregate> a rdfs:Class ;
+  rdfs:label   "Aggregate"@en ;
+  rdfs:comment "A collection of things that is shown as a unit, such as a tree of instances."@en .
+
+<Composition> a rdfs:Class ;
+  rdfs:label   "Composition"@en ;
+  rdfs:comment "An aggregate whose members compose a higher-level thing."@en ;
+  rdfs:subClassOf <Aggregate> .
+
+<Container> a rdfs:Class ;
+  rdfs:label   "Container"@en ;
+  rdfs:comment "An aggregate whose members are contained in another thing without composing it."@en ;
+  rdfs:subClassOf <Aggregate> .
+
+<Hierarchy> a rdfs:Class ;
+  rdfs:label   "Hierarchy"@en ;
+  rdfs:comment "A tree of classes, written as a set of node shapes that point to the hierarchy with sh:group. The root shape is given with hasRoot; each node shape names its class with sh:targetClass and its children with sh:property [ sh:path …; sh:node … ]."@en .
+
+<hasRoot> a rdf:Property ;
+  rdfs:label   "has root"@en ;
+  rdfs:comment "The root node shape of a hierarchy."@en ;
+  rdfs:domain  <Hierarchy> ;
+  rdfs:range   sh:NodeShape .
+
+<parent> a rdf:Property ;
+  rdfs:label   "parent"@en ;
+  rdfs:comment "The parent of a hierarchy, if it is nested in another one."@en ;
+  rdfs:domain  <Hierarchy> ;
+  rdfs:range   <Hierarchy> .
+
+<CompositionToNodeLink> a rdfs:Class ;
+  rdfs:label   "Composition to Node Link"@en ;
+  rdfs:comment "A link from a composition (sh:targetClass) to instances of a class (target), derived from the links of its members (sh:property [ sh:targetClass …; sh:path …; sh:class … ])."@en .
+
+<CompositionToCompositionLink> a rdfs:Class ;
+  rdfs:label   "Composition to Composition Link"@en ;
+  rdfs:comment "A link from one composition to another, derived from the links of their members."@en .
+
+<ConnectionPoint> a rdfs:Class ;
+  rdfs:label   "Connection Point"@en ;
+  rdfs:comment "The member of a composition through which an aggregate link connects."@en .
+
+<target> a rdf:Property ;
+  rdfs:label   "target"@en ;
+  rdfs:comment "The target of an aggregate link: a class or a composition."@en .

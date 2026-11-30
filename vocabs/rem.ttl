@@ -1,0 +1,93 @@
+@base <https://rem.described.at/> .
+
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <http://schema.org/> .
+@prefix proj:   <https://project.described.at/> .
+
+<>
+  rdfs:label   "REM (relationship management)"@en ;
+  rdfs:comment """Lightweight CRM over the Qlevia KG. Deliberately thin: it adds only what schema.org lacks and reuses everything else.
+
+EVENTS are modelled with schema.org Action subtypes, not a custom class — e.g. schema:SendAction (an email/teaser sent), schema:ReceiveAction, schema:MeetAction (a meeting), schema:CommunicateAction (a call). Each event reuses schema:agent (our side), schema:participant / schema:recipient (the counterpart), schema:startTime, schema:object (the underlying artefact, e.g. the mail:Message IRI) and schema:result (the opportunity or offer it advances); crm:stage optionally records the stage reached at that event. Most events are DERIVED for free from the systems-of-record graphs (email, calendar) — the CRM graph only adds the human-curated ones (notes, calls, decisions).
+
+The CRM graph (urn:crm:zazuko) is append-only and the only authoritative store for this curated layer; the current state of an opportunity is derived from its most recent events. Instance data lives in the KG, not here."""@en .
+
+# ── Classes ───────────────────────────────────────────────────────────────────
+
+<Opportunity> a rdfs:Class ;
+  rdfs:label   "Opportunity"@en ;
+  rdfs:comment "A tracked commercial or fundraising opportunity — a specific org's potential deal or investment. Has a crm:stage, is associated with an organisation (and persons), and may reference the schema:Offer it pursues (e.g. a funding round). Events advance it via schema:result / schema:about."@en .
+
+<OrgType> a rdfs:Class ;
+  rdfs:label   "Organisation Type"@en ;
+  rdfs:comment "A classification term for an organisation's relationship to the business (Customer, Investor, Partner, …). Instances are schema:DefinedTerm; an organisation may carry several."@en ;
+  rdfs:subClassOf schema:DefinedTerm .
+
+<Stage> a rdfs:Class ;
+  rdfs:label   "Stage"@en ;
+  rdfs:comment "A pipeline / fundraising stage term. Instances are schema:DefinedTerm, ordered by schema:position and grouped by schema:inDefinedTermSet."@en ;
+  rdfs:subClassOf schema:DefinedTerm .
+
+# ── Properties ────────────────────────────────────────────────────────────────
+
+<stage> a rdf:Property ;
+  rdfs:label   "stage"@en ;
+  rdfs:comment "Links to a crm:Stage term. On an Opportunity it is the current (denormalised) stage; on an event (a schema.org Action) it is the stage reached at that event. Ordering an opportunity's events by schema:startTime reconstructs the full stage history without overwriting anything."@en ;
+  rdfs:range   <Stage> .
+
+<organizationType> a rdf:Property ;
+  rdfs:label   "organisation type"@en ;
+  rdfs:comment "Classifies an organisation's role in relation to the business. Multiple values allowed. Value is a crm:OrgType term."@en ;
+  rdfs:domain  schema:Organization ;
+  rdfs:range   <OrgType> ;
+  rdfs:subPropertyOf schema:additionalType .
+
+<relationshipManager> a rdf:Property ;
+  rdfs:label   "relationship manager"@en ;
+  rdfs:comment "The person on our side who owns the relationship for an opportunity. Deliberately NOT a subproperty of schema:agent: schema:agent is the performer of a single Action, whereas the RM is a standing owner."@en ;
+  rdfs:domain  <Opportunity> ;
+  rdfs:range   schema:Person .
+
+<introducedBy> a rdf:Property ;
+  rdfs:label   "introduced by"@en ;
+  rdfs:comment "The person who made an introduction that led to this relationship or opportunity."@en ;
+  rdfs:domain  <Opportunity> ;
+  rdfs:range   schema:Person .
+
+<fromOpportunity> a rdf:Property ;
+  rdfs:label   "from opportunity"@en ;
+  rdfs:comment "Links a proj:Initiative (a delivered project) back to the crm:Opportunity that preceded it, recording the won deal that initiated the work."@en ;
+  rdfs:domain  proj:Initiative ;
+  rdfs:range   <Opportunity> .
+
+# ── Organisation-type terms ───────────────────────────────────────────────────
+
+<Customer>            a <OrgType> ; schema:name "Customer"@en .
+<Prospect>            a <OrgType> ; schema:name "Prospect"@en .
+<Investor>            a <OrgType> ; schema:name "Investor"@en .
+<Partner>             a <OrgType> ; schema:name "Partner"@en .
+<Supplier>            a <OrgType> ; schema:name "Supplier"@en .
+<Government>          a <OrgType> ; schema:name "Government"@en .
+<ResearchOrganisation> a <OrgType> ; schema:name "Research organisation"@en .
+<Competitor>         a <OrgType> ; schema:name "Competitor"@en .
+# investor subtypes (an org may be both crm:Investor and one of these)
+<VC>                 a <OrgType> ; schema:name "Venture capital"@en .
+<CorporateVC>        a <OrgType> ; schema:name "Corporate VC"@en .
+<AngelSyndicate>     a <OrgType> ; schema:name "Angel syndicate"@en .
+
+# ── Fundraising pipeline stages (ordered) ─────────────────────────────────────
+
+<FundraisingPipeline> a schema:DefinedTermSet ;
+  schema:name "Fundraising pipeline"@en .
+
+<Research>      a <Stage> ; schema:name "Research"@en       ; schema:position 1 ; schema:inDefinedTermSet <FundraisingPipeline> .
+<Introduction>  a <Stage> ; schema:name "Introduction"@en   ; schema:position 2 ; schema:inDefinedTermSet <FundraisingPipeline> .
+<FirstMeeting>  a <Stage> ; schema:name "First meeting"@en  ; schema:position 3 ; schema:inDefinedTermSet <FundraisingPipeline> .
+<FollowUp>      a <Stage> ; schema:name "Follow-up"@en      ; schema:position 4 ; schema:inDefinedTermSet <FundraisingPipeline> .
+<PartnerMeeting> a <Stage> ; schema:name "Partner meeting"@en ; schema:position 5 ; schema:inDefinedTermSet <FundraisingPipeline> .
+<DueDiligence>  a <Stage> ; schema:name "Due diligence"@en  ; schema:position 6 ; schema:inDefinedTermSet <FundraisingPipeline> .
+<TermSheet>     a <Stage> ; schema:name "Term sheet"@en     ; schema:position 7 ; schema:inDefinedTermSet <FundraisingPipeline> .
+<Invested>      a <Stage> ; schema:name "Invested"@en       ; schema:position 8 ; schema:inDefinedTermSet <FundraisingPipeline> .
+<Passed>        a <Stage> ; schema:name "Passed"@en         ; schema:position 9 ; schema:inDefinedTermSet <FundraisingPipeline> .

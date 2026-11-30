@@ -46,6 +46,51 @@
         "cache": "true"
       }
     },
+    "mail": {
+      "module": "trifid-handler-fetch",
+      "options": {
+        "resource": "https://mail.described.at/",
+        "url": "file:vocabs/mail.ttl",
+        "contentType": "text/turtle",
+        "cache": "true"
+      }
+    },
+    "project": {
+      "module": "trifid-handler-fetch",
+      "options": {
+        "resource": "https://project.described.at/",
+        "url": "file:vocabs/project.ttl",
+        "contentType": "text/turtle",
+        "cache": "true"
+      }
+    },
+    "rem": {
+      "module": "trifid-handler-fetch",
+      "options": {
+        "resource": "https://rem.described.at/",
+        "url": "file:vocabs/rem.ttl",
+        "contentType": "text/turtle",
+        "cache": "true"
+      }
+    },
+    "lens": {
+      "module": "trifid-handler-fetch",
+      "options": {
+        "resource": "https://lens.described.at/",
+        "url": "file:vocabs/lens.ttl",
+        "contentType": "text/turtle",
+        "cache": "true"
+      }
+    },
+    "uv": {
+      "module": "trifid-handler-fetch",
+      "options": {
+        "resource": "https://uv.described.at/",
+        "url": "file:vocabs/uv.ttl",
+        "contentType": "text/turtle",
+        "cache": "true"
+      }
+    },
     "spex": {
       "path": "/spex/",
       "module": "trifid-handler-fetch",

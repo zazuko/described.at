@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node scripts/merge-vocabs.js",
     "start": "trifid --config=config.yaml",
-    "start-local": "node --run build && trifid --config=config.local.yaml"
+    "start-local": "node --run build && trifid --config=config.local.yaml",
+    "test": "node --run build && node --test \"tests/*.test.js\""
   },
   "repository": {
     "type": "git",

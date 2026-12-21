@@ -1,3 +1,5 @@
 allowBuilds:
-  # Only prints a funding message
-  core-js: false
+  # Not needed: they only print a message or check versions
+  "@fortawesome/fontawesome-common-types": false
+  "@fortawesome/free-solid-svg-icons": false
+  protobufjs: false

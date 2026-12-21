@@ -1,0 +1,9 @@
+extends:
+  - ./config.yaml
+
+globals:
+  datasetBaseUrl: https://described.at/
+
+server:
+  listener:
+    port: 8282

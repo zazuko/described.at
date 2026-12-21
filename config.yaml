@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=./node_modules/trifid-core/lib/config/schema.json
+
+globals:
+  endpoints:
+    default:
+      # Not `/query`, which is a term: https://uv.described.at/query
+      url: /-/query
+
+template:
+  title: described.at
+
+plugins:
+  # SPARQL endpoint for all the vocabularies, merged by `scripts/merge-vocabs.js`
+  fetch-handler:
+    module: trifid-handler-fetch
+    paths: /-/query
+    config:
+      url: file:dist/vocabs.nq
+      contentType: application/n-quads
+
+  yasgui:
+    module: trifid-plugin-yasgui
+    paths:
+      - /sparql
+      - /sparql/
+    config:
+      endpointUrl: /-/query
+
+  graph-explorer:
+    module: trifid-plugin-graph-explorer
+    paths:
+      - /graph-explorer
+      - /graph-explorer/
+    config:
+      endpointUrl: /-/query
+
+  # The IRI of the SPEX vocabulary has a trailing slash
+  spex-redirect:
+    module: trifid-core/plugins/redirect.js
+    paths: /spex
+    config:
+      target: /spex/
+
+  # The IRIs are built from the requested host, so there is nothing to rewrite.
+  # Behind a proxy, `X-Forwarded-Proto` has to be set to `https`.
+  entity-renderer:
+    module: "@zazuko/trifid-entity-renderer"
+    config:
+      ignorePaths:
+        - /-/query
+      showNamedGraphs: false
+      labelLoader:
+        chunkSize: 30
+        concurrency: 2
+        timeout: 4000
+      # An IRI ending with a slash is a vocabulary: return its whole named graph
+      containerExistsQuery: "ASK { GRAPH <{{iri}}> { ?s ?p ?o } }"
+      containerGraphQuery: "CONSTRUCT { ?s ?p ?o } WHERE { GRAPH <{{iri}}> { ?s ?p ?o } }"

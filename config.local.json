@@ -1,7 +1,0 @@
-{
-  "baseConfig": "cwd:config.json",
-  "datasetBaseUrl": "https://described.at/",
-  "listener": {
-    "port": 8282
-  }
-}

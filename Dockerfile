@@ -12,6 +12,7 @@ WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile --prod
 COPY . .
+RUN node --run build
 
 # Run the scripts with Node.js, so that pnpm is not needed at runtime
 ENTRYPOINT ["node", "--run"]

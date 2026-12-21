@@ -25,7 +25,9 @@
     "@zazuko/trifid-entity-renderer": "^2.3.0",
     "oxigraph": "^0.5.14",
     "trifid": "^6.2.2",
-    "trifid-handler-fetch": "^4.1.0"
+    "trifid-handler-fetch": "^4.1.0",
+    "trifid-plugin-graph-explorer": "^3.4.0",
+    "trifid-plugin-yasgui": "^4.2.3"
   },
   "type": "module"
 }

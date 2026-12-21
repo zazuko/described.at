@@ -18,6 +18,22 @@ plugins:
       url: file:dist/vocabs.nq
       contentType: application/n-quads
 
+  yasgui:
+    module: trifid-plugin-yasgui
+    paths:
+      - /sparql
+      - /sparql/
+    config:
+      endpointUrl: /-/query
+
+  graph-explorer:
+    module: trifid-plugin-graph-explorer
+    paths:
+      - /graph-explorer
+      - /graph-explorer/
+    config:
+      endpointUrl: /-/query
+
   # The IRI of the SPEX vocabulary has a trailing slash
   spex-redirect:
     module: trifid-core/plugins/redirect.js

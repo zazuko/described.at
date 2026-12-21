@@ -2,11 +2,11 @@
   "name": "described.at",
   "version": "0.2.8",
   "description": "",
-  "main": "index.js",
   "private": true,
   "scripts": {
-    "start": "trifid --verbose",
-    "start-local": "trifid --verbose --config=config.local.json"
+    "build": "node scripts/merge-vocabs.js",
+    "start": "trifid --config=config.yaml",
+    "start-local": "node --run build && trifid --config=config.local.yaml"
   },
   "repository": {
     "type": "git",
@@ -20,9 +20,12 @@
     "url": "https://gitlab.zazuko.com/docker/described.at/-/issues"
   },
   "homepage": "https://gitlab.zazuko.com/docker/described.at",
+  "packageManager": "pnpm@12.30.1+sha512.d097715d3b7b03933428fe0674dbcebd8feba73d08a05d9e0280138846b4aefecf56d8bf809fca0cd7e7362f28e16cb5fdd5fcd9effd5b44269da9895d4ac7a9",
   "dependencies": {
-    "trifid": "^2.3.10"
+    "@zazuko/trifid-entity-renderer": "^2.3.0",
+    "oxigraph": "^0.5.14",
+    "trifid": "^6.2.2",
+    "trifid-handler-fetch": "^4.1.0"
   },
-  "devDependencies": {},
-  "packageManager": "pnpm@12.30.1+sha512.d097715d3b7b03933428fe0674dbcebd8feba73d08a05d9e0280138846b4aefecf56d8bf809fca0cd7e7362f28e16cb5fdd5fcd9effd5b44269da9895d4ac7a9"
+  "type": "module"
 }

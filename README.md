@@ -14,6 +14,19 @@ pnpm install
 pnpm start-local # http://localhost:8282/
 ```
 
+This serves https://described.at/. To see another vocabulary, give its base IRI:
+
+```sh
+pnpm start-local --dataset-base-url=https://k8s.described.at/
+```
+
+## Vocabularies
+
+The vocabularies are the Turtle files of the `vocabs` directory.
+`pnpm build` merges them into `dist/vocabs.nq`, which Trifid loads when it starts (`pnpm start-local` and the Docker image do it for you).
+
+To add a vocabulary, add its file to `vocabs`, with its IRI as `@base`, and list it in `vocabs/index.ttl`.
+
 ## How to deploy a new version
 
 ```sh

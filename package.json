@@ -7,7 +7,9 @@
     "build": "node scripts/merge-vocabs.js",
     "start": "trifid --config=config.yaml",
     "start-local": "node --run build && trifid --config=config.local.yaml",
-    "test": "node --run build && node --test \"tests/*.test.js\""
+    "test": "node --run build && node --test \"tests/*.test.js\"",
+    "changeset": "changeset",
+    "release": "changeset git-tag"
   },
   "repository": {
     "type": "git",
@@ -30,5 +32,8 @@
     "trifid-plugin-graph-explorer": "^3.4.0",
     "trifid-plugin-yasgui": "^4.2.3"
   },
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0"
+  }
 }

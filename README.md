@@ -43,10 +43,13 @@ The vocabularies are the Turtle files of the `vocabs` directory.
 
 To add a vocabulary, add its file to `vocabs`, with its IRI as `@base`, and list it in `vocabs/index.ttl`.
 
-## How to deploy a new version
+## How to release a new version
+
+Describe your changes in a [changeset](https://github.com/changesets/changesets), and commit it with them:
 
 ```sh
-# do your changes, commit and push them
-pnpm version patch # or 'minor' or 'major'
-git push && git push --tags
+pnpm changeset
 ```
+
+Once it is on the `main` branch, a "Merge to release" pull request is opened, or updated.
+Merging it creates the tag of the new version, and the Docker image is then pushed to `ghcr.io/zazuko/described.at`.

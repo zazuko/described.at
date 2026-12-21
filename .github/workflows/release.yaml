@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  release:
+    name: Release
+
+    runs-on: ubuntu-latest
+
+    steps:
+      # This allow GitHub Actions to trigger the jobs for tags if needed
+      - name: Generate token
+        uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ secrets.GH_CLIENT_ID }}
+          private-key: ${{ secrets.GH_PRIVATE_KEY }}
+
+      - name: Checkout Repo
+        uses: actions/checkout@v7
+        with:
+          # This makes Actions fetch all Git history so that Changesets can generate changelogs with the correct commits
+          fetch-depth: 0
+          token: ${{ steps.app-token.outputs.token }}
+
+      # Installs pnpm (version from the "packageManager" field), Node.js, and
+      # runs "pnpm install" in a single step
+      - name: Set up pnpm and Node.js
+        uses: pnpm/setup@v3
+        with:
+          runtime: node@lts
+          cache: true
+
+      - name: Create the release pull request, or the tag of the release
+        id: changesets
+        uses: changesets/action@v2
+        with:
+          # Required so that the pushed tags trigger the other workflows
+          github-token: ${{ steps.app-token.outputs.token }}
+          # Only creates the git tag: the package is private, and is never published to npm
+          publish-script: pnpm run release
+          commit-message: "chore: release"
+          pr-title: "Merge to release"

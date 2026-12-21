@@ -20,6 +20,22 @@ This serves https://described.at/. To see another vocabulary, give its base IRI:
 pnpm start-local --dataset-base-url=https://k8s.described.at/
 ```
 
+## Tests
+
+The tests start an instance, and check that it serves all the vocabularies and their terms:
+
+```sh
+pnpm test
+```
+
+To test a running instance instead, such as a container, give its URL:
+
+```sh
+docker build -t described.at .
+docker run --rm -d -p 8080:8080 described.at
+TRIFID_URL=http://127.0.0.1:8080 pnpm test
+```
+
 ## Vocabularies
 
 The vocabularies are the Turtle files of the `vocabs` directory.

@@ -1,0 +1,39 @@
+name: Run tests
+
+on:
+  push:
+    branches:
+      - "**"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Installs pnpm (version from the "packageManager" field), Node.js, and
+      # runs "pnpm install" in a single step
+      - name: Set up pnpm and Node.js
+        uses: pnpm/setup@v3
+        with:
+          runtime: node@lts
+          cache: true
+
+      - name: Run tests
+        run: pnpm test
+
+      - name: Run tests on the Docker image
+        run: |
+          docker build -t described.at .
+          docker run -d --name described.at -p 8080:8080 described.at
+          curl -sS -o /dev/null --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080/healthz
+          TRIFID_URL=http://127.0.0.1:8080 pnpm test
+
+      - name: Show the logs of the container
+        if: failure()
+        run: docker logs described.at

@@ -53,3 +53,9 @@ pnpm changeset
 
 Once it is on the `main` branch, a "Merge to release" pull request is opened, or updated.
 Merging it creates the tag of the new version, and the Docker image is then pushed to `ghcr.io/zazuko/described.at`.
+
+## License
+
+Copyright Zazuko GmbH.
+
+Licensed under the [Apache License, Version 2.0](./LICENSE).

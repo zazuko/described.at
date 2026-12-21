@@ -1,5 +1,11 @@
 # described.at
 
+## 0.3.1
+
+### Patch Changes
+
+- 93844aa: License the project under the Apache License 2.0.
+
 ## 0.3.0
 
 ### Minor Changes
